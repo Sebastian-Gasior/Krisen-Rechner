@@ -1,0 +1,17 @@
+# Kriegsdaten aus Correlates of War gehören nie ins Repo (Nutzungsbedingungen von COW).
+# Leser laden die drei COW-Dateien selbst in den Rechner.
+daten/kriege/
+*.cow.js
+Inter-StateWarData_v4.0.csv
+Intra-StateWarData_v4.1.csv
+DirectContiguity320.zip
+contdir.csv
+contdird.csv
+
+# Lokale Fassungen und Arbeitsdateien
+*.lokal.html
+*.local.html
+*.tmp
+.DS_Store
+Thumbs.db
+node_modules/
