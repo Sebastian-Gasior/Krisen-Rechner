@@ -1,0 +1,41 @@
+Wahlatlas, Wahldaten (wahlen.js, erststimmen.js)
+
+Die Daten beruhen auf GERDA, der German Election Database (Heddesheimer,
+Hilbig, Sichart und Wiedemann 2025), Stand des Repositorys
+awiedem/german_election_data vom 21.12.2026 (Commit 922cbc370faa). Sie stehen
+wie GERDA unter der Lizenz Creative Commons Namensnennung 4.0 International
+(CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/legalcode.de
+
+Änderungen: Auszug der Bundestagswahlen 1990 bis 2025 auf den Kreisgrenzen von
+2021. wahlen.js enthält die Zweitstimmen aus federal_cty_harm: Wahlberechtigte,
+Wählende, gültige Stimmen und die Stimmen von sieben Parteien, berechnet als
+Anteil mal gültige Stimmen und auf ganze Stimmen gerundet. erststimmen.js
+enthält die Erststimmen aus federal_muni_harm_21_first, von den Gemeinden zu
+Kreisen summiert und je Kreis gerundet, dazu je Partei ein Kennzeichen, ob sie
+im ganzen Kreis, nur in einem Teil oder gar nicht mit einem Kandidaten antrat.
+Alle übrigen Parteien sind als Rest zusammengefasst. Für die Grünen 2021
+im Saarland ist vermerkt, dass sie dort keine Landesliste hatten. GERDA ist an dieser
+Auswertung nicht beteiligt und billigt sie nicht.
+
+The data is based on GERDA, the German Election Database (Heddesheimer,
+Hilbig, Sichart and Wiedemann 2025), repository awiedem/german_election_data
+as of 21 December 2026 (commit 922cbc370faa). Like GERDA, it is licensed under
+the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Changes: extract of the federal elections from 1990 to 2025 on the district
+boundaries of 2021. wahlen.js contains the list votes from federal_cty_harm:
+eligible voters, voters, valid votes and the votes of seven parties, computed
+as share times valid votes and rounded to whole votes. erststimmen.js contains
+the constituency votes from federal_muni_harm_21_first, added up from the
+municipalities to the districts and rounded per district, plus a marker per
+party showing whether it had a candidate in the whole district, in part of it
+or not at all. All other parties are grouped as the remainder. For the Grüne in Saarland in
+2021, the file notes that they had no state list there. GERDA is not
+involved in this analysis and does not endorse it.
+
+Zitat / citation: Heddesheimer, Vincent, Hanno Hilbig, Florian Sichart and
+Andreas Wiedemann. 2025. "GERDA: The German Election Database". Scientific
+Data 12: 618. https://doi.org/10.1038/s41597-025-04811-5
+Daten / data: https://www.german-elections.com/

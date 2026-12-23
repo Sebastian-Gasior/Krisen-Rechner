@@ -2,7 +2,7 @@
 
 [Deutsche Fassung unten](#deutsch)
 
-**Licences in brief:** The MIT licence covers only the code (`index.html`). The model data in `daten/modell/` is licensed under CC BY-SA 4.0. The map borders in `daten/karte/` are licensed under CC BY-NC-SA 4.0 and may therefore only be used non-commercially. The repository contains no war data from the Correlates of War project (COW); readers can load it themselves (see below).
+**Licences in brief:** The MIT licence covers only the code (`index.html`, `wahlatlas.html`). The model data in `daten/modell/` is licensed under CC BY-SA 4.0. The map borders in `daten/karte/` are licensed under CC BY-NC-SA 4.0 and may therefore only be used non-commercially. The repository contains no war data from the Correlates of War project (COW); readers can load it themselves (see below). The data of the Wahlatlas in `daten/wahlatlas/` is licensed under CC BY 4.0 (election results from GERDA) and dl-de/by-2-0 (district figures from INKAR, borders from the BKG), see [Wahlatlas](#wahlatlas).
 
 The calculator belongs to “Wenn Krisen sich bündeln” (When crises cluster), part 2 of a German series of four articles. For 70 countries and every year from 1902 to 2015 it shows how likely an upheaval was in the following five years and whether one came. An upheaval is a change of the political system, a strong expansion or erosion of democracy, or an outbreak of internal violence such as a coup. The calculator shows what occurred together in history. It cannot tell whether crises cause upheavals, because a third factor can drive both. Nor does it predict whether an upheaval leads to more democracy, less democracy or violence.
 
@@ -172,15 +172,113 @@ V-Dem v16 with the series it contains from Powell & Thyne, Haber & Menaldo, Brec
 | `daten/modell/modell.js` | model data: coefficients, re-estimates, regime type, crisis indicators, upheavals, names from Archigos and UCDP, prosperity, life expectancy, auxiliary data for rebuilding the war data | CC BY-SA 4.0, see [daten/modell/LICENSE](daten/modell/LICENSE) |
 | `daten/karte/karte.js` | map borders after CShapes 2.0, simplified and projected | CC BY-NC-SA 4.0, see [daten/karte/LICENSE](daten/karte/LICENSE) |
 | `vorschau.png` | preview image for links (Europe 1930), contains map borders after CShapes 2.0 | CC BY-NC-SA 4.0, like the map |
-| `bilder/` | screenshots for this README, contain map borders after CShapes 2.0 | CC BY-NC-SA 4.0, like the map |
+| `bilder/` | screenshots of the calculator for this README, contain map borders after CShapes 2.0 | CC BY-NC-SA 4.0, like the map |
+| `wahlatlas.html`, `daten/wahlatlas/`, `bilder/wahlatlas-*.png` | Wahlatlas, see the next section | MIT for the code, one licence file per data folder |
 
 Build and test scripts are not part of the repository because they read raw data that may not be passed on.
+
+## Wahlatlas
+
+The Wahlatlas (`wahlatlas.html`, Wahlatlas is German for election atlas) is the second tool in this repository. It belongs to “Bei den Wählern trennt die Angst vor dem Abstieg stärker als der Abstieg selbst” (Among voters, the fear of decline divides more than decline itself), part 4 of the series. It shows how Germany's 400 districts and independent cities voted in every federal election since 1990, the stages of the Gelsenkirchen path, which part 4 uses to measure a district's economic decline, and figures that may be related to the vote. The figures describe areas. Whether any of them causes a result the atlas cannot tell, because a third factor can drive both. It makes no forecast. Names of parties, states and districts are given in German.
+
+### Open the Wahlatlas
+
+- **In the browser:** https://sebastian-gasior.github.io/Krisen-Rechner/wahlatlas.html
+- **Offline:** download the repository as above and open `wahlatlas.html`. No server is needed.
+- **Language and display:** the atlas uses the same settings as the calculator. English is the default, German via “Deutsch” or the address `wahlatlas.html#sprache=de`.
+- **Link to a district:** the address keeps the district, the election and the view, for example `wahlatlas.html#kreis=05513` for Gelsenkirchen.
+- **Self-test:** `wahlatlas.html#selbsttest` checks the calculations and the interface in the browser.
+
+### A tour of the Wahlatlas
+
+The pictures show the English version with Gelsenkirchen as the selected district unless stated otherwise. Click a picture to open it at full size.
+
+#### Elections
+
+![Map of the strongest party by district in 2025, tiles with the number of districts each party led, results and history of Gelsenkirchen](bilder/wahlatlas-elections.png)
+
+The map shows, for every federal election from 1990 to 2025, the strongest party, the share of one party, the change since the previous election or turnout. ▶ plays all elections in turn. The tiles count the districts each party led, in the West and in the East. On the right are the results of the selected district with votes and shares for the list vote and the constituency vote, and its history since 1990 with the country, the West and the East for comparison.
+
+#### Constituency vote and split voting
+
+![Split voting for the FDP in 2009 by district](bilder/wahlatlas-split-voting.png)
+
+Two more views show the constituency vote (Erststimme) and split voting, the share of the list vote minus the share of the constituency vote. In 2009 the FDP's list vote share was at least four points higher than its constituency vote share in more than 100 districts. Where a party had no candidate in a district, the map shows a pattern instead of 0.0 percent.
+
+#### Stages of the Gelsenkirchen path
+
+![Map of the economic stages reached in 2023, Gelsenkirchen with its five figures and their history](bilder/wahlatlas-stages.png)
+
+Part 4 counts five economic stages on Gelsenkirchen's path: high unemployment, many long-term unemployed, a shrinking population, low land prices and high short-term municipal debt. A district reaches a stage when it is among the worst ten percent of the 324 West German districts in that year, shown for every year from 2010 to 2023. The dot marks the political stage: the AfD among the strongest ten percent of West German districts. The stages are defined for the West only, so eastern districts stay grey.
+
+#### What if
+
+![Sliders for the five figures of Gelsenkirchen in 2023](bilder/wahlatlas-what-if.png)
+
+The sliders show how many stages a district would have reached with other values. The thresholds stay at the level of the selected year, and the figures do not affect each other. There is deliberately no slider for election results.
+
+#### Possible reasons
+
+![Map of the unemployment rate in fifths and a scatter plot against the AfD's gains from 2017 to 2025](bilder/wahlatlas-possible-reasons.png)
+
+Any of 13 figures can be set against any election result or change between two elections. The rank correlation shows whether the districts line up in the same order, for the West, for the West within the same district type and for the East. With so many possible comparisons, some strong values appear by chance, so the atlas gives a p-value only for the pairs the series fixed in advance.
+
+#### What the series tested
+
+![Table from part 4 with the assumptions, what the data show and the verdict, below it the district-level pairs fixed in advance](bilder/wahlatlas-what-the-series-tested.png)
+
+The table from part 4, translated, and the district-level pairs the series fixed in advance with the values from the series and from the atlas.
+
+#### Dark display
+
+![Share of the SPD in 2021 by district in the dark display, Berlin selected](bilder/wahlatlas-dark.png)
+
+### Data used by the Wahlatlas
+
+| Data | Source | Why |
+|---|---|---|
+| list votes, constituency votes and turnout per district, 1990–2025 | GERDA, the German Election Database (Heddesheimer et al. 2025, https://doi.org/10.1038/s41597-025-04811-5) | complete from 1990, unrounded shares, all elections on the district boundaries of 2021 |
+| 13 figures per district, such as unemployment, population change, share of foreigners, rents and municipal debt | INKAR 2025, BBSR | official district statistics, the same source as part 4 |
+| settlement type of the districts | BBSR, spatial classifications 2023 | for comparisons within the same district type |
+| district and state borders | BKG, VG2500 | official borders with the same 400 districts |
+
+The election results in INKAR start only in 1998 and are rounded to two decimals, so the atlas uses them only for checking. Citations, licences and changes per source are listed in [daten/wahlatlas/QUELLEN.md](daten/wahlatlas/QUELLEN.md).
+
+### Method of the Wahlatlas
+
+- Shares are votes divided by valid votes. The country, the West and the East are sums of the votes of all districts, not averages of district shares. West means the states from Schleswig-Holstein to Saarland (324 districts), East the five eastern states and Berlin (76 districts).
+- The strongest party follows from the votes, never from rounded shares. In Delmenhorst in 2025 the SPD came first with 9,942 votes, one vote ahead of the AfD.
+- Constituency votes are added up from the municipalities to the districts. Split voting is shown only where the party had a candidate in the whole district and the number of voters differs by at most one percent between the two votes.
+- The stages follow the fixed rule of part 4, applied to every year from 2010 to 2023.
+- Relationships are Spearman rank correlations between areas, with tied values given mean ranks. A value appears only with at least 20 districts with data.
+
+### Limits of the Wahlatlas
+
+- The figures describe areas. If more people vote for a party in districts with more unemployment, that does not mean the unemployed vote for it. Only surveys show how individuals vote, and part 4 covers them.
+- Districts are different areas from constituencies.
+- In Brandenburg, Mecklenburg-Vorpommern, Sachsen and Sachsen-Anhalt postal votes were counted for the whole state in 1994 and 1998. GERDA distributes them to the districts by estimate. In Thüringen in 2013, turnout in several districts differs from the district statistics.
+- The 2022 census breaks the population series, and in Hessen the state took over municipal short-term debt in 2018.
+- In 2021 the Grüne had no state list in Saarland, so no list vote could be cast for them there. The atlas shows “no state list” instead of 0.0 percent and leaves change and split voting empty. Their candidates stood in all four constituencies.
+
+### Files and licences of the Wahlatlas
+
+| File | Content | Licence |
+|---|---|---|
+| `wahlatlas.html` | interface, calculations, texts, flood districts and the values of the series | MIT, see [LICENSE](LICENSE) |
+| `daten/wahlatlas/wahlen/wahlen.js` | list votes and turnout per district, 1990–2025, from GERDA | CC BY 4.0, see [daten/wahlatlas/wahlen/LICENSE](daten/wahlatlas/wahlen/LICENSE) |
+| `daten/wahlatlas/wahlen/erststimmen.js` | constituency votes per district, 1990–2025, from GERDA | CC BY 4.0, same licence file |
+| `daten/wahlatlas/kreise/kreise.js` | 13 figures per district from INKAR 2025 and the settlement type of the BBSR | dl-de/by-2-0, see [daten/wahlatlas/kreise/LICENSE](daten/wahlatlas/kreise/LICENSE) |
+| `daten/wahlatlas/karte/karte.js` | borders of the 400 districts and 16 states after BKG VG2500, simplified | dl-de/by-2-0, see [daten/wahlatlas/karte/LICENSE](daten/wahlatlas/karte/LICENSE) |
+| `daten/wahlatlas/QUELLEN.md` | sources, changes, conditions and citations | – |
+| `bilder/wahlatlas-*.png` | screenshots for this README; they contain data from GERDA, INKAR, the BBSR and the BKG | CC BY 4.0, with the sources as above |
+
+Build and test scripts are not part of the repository, as for the calculator.
 
 ---
 
 ## Deutsch
 
-**Lizenzen in Kürze:** Die MIT-Lizenz gilt nur für den Code (`index.html`). Die Modelldaten in `daten/modell/` stehen unter CC BY-SA 4.0. Die Kartengrenzen in `daten/karte/` stehen unter CC BY-NC-SA 4.0 und dürfen deshalb nur nicht kommerziell genutzt werden. Kriegsdaten aus dem Projekt Correlates of War (COW) enthält das Repo nicht, Leser können sie selbst laden (siehe unten).
+**Lizenzen in Kürze:** Die MIT-Lizenz gilt nur für den Code (`index.html`, `wahlatlas.html`). Die Modelldaten in `daten/modell/` stehen unter CC BY-SA 4.0. Die Kartengrenzen in `daten/karte/` stehen unter CC BY-NC-SA 4.0 und dürfen deshalb nur nicht kommerziell genutzt werden. Kriegsdaten aus dem Projekt Correlates of War (COW) enthält das Repo nicht, Leser können sie selbst laden (siehe unten). Die Daten des Wahlatlas in `daten/wahlatlas/` stehen unter CC BY 4.0 (Wahlergebnisse aus GERDA) und dl-de/by-2-0 (Größen je Kreis aus INKAR, Grenzen vom BKG), siehe den Abschnitt „Wahlatlas“ am Ende.
 
 Der Rechner gehört zu „Wenn Krisen sich bündeln“, Teil 2 einer Serie aus vier Artikeln. Er zeigt für 70 Länder und jedes Jahr von 1902 bis 2015, wie wahrscheinlich ein Umbruch in den fünf Jahren danach war und ob einer kam. Ein Umbruch ist ein Wechsel des politischen Systems, ein starker Aus- oder Abbau der Demokratie oder ein Ausbruch innerer Gewalt, etwa ein Putsch. Der Rechner zeigt, was in der Geschichte zusammen auftrat. Ob Krisen Umbrüche auslösen, kann er nicht entscheiden, denn ein dritter Umstand kann beides bewirken. Ob ein Umbruch zu mehr Demokratie, zu weniger oder zu Gewalt führt, sagt er nicht voraus.
 
@@ -272,6 +370,68 @@ V-Dem v16 mit den darin enthaltenen Reihen von Powell & Thyne, Haber & Menaldo, 
 | `daten/modell/modell.js` | Modelldaten: Koeffizienten, Neuschätzungen, Regimetyp, Krisenkennzeichen, Umbrüche, Namen aus Archigos und UCDP, Wohlstand, Lebenserwartung, Hilfsdaten für den Nachbau der Kriegsdaten | CC BY-SA 4.0, siehe [daten/modell/LICENSE](daten/modell/LICENSE) |
 | `daten/karte/karte.js` | Kartengrenzen nach CShapes 2.0, vereinfacht und projiziert | CC BY-NC-SA 4.0, siehe [daten/karte/LICENSE](daten/karte/LICENSE) |
 | `vorschau.png` | Vorschaubild für Links (Europa 1930), enthält Kartengrenzen nach CShapes 2.0 | CC BY-NC-SA 4.0 wie die Karte |
-| `bilder/` | Bildschirmfotos für dieses README, enthalten Kartengrenzen nach CShapes 2.0 | CC BY-NC-SA 4.0 wie die Karte |
+| `bilder/` | Bildschirmfotos des Rechners für dieses README, enthalten Kartengrenzen nach CShapes 2.0 | CC BY-NC-SA 4.0 wie die Karte |
+| `wahlatlas.html`, `daten/wahlatlas/`, `bilder/wahlatlas-*.png` | Wahlatlas, siehe den nächsten Abschnitt | MIT für den Code, je Datenordner eine Lizenzdatei |
 
 Bau- und Prüfskripte liegen nicht im Repo, weil sie Rohdaten lesen, die nicht weitergegeben werden dürfen.
+
+### Wahlatlas
+
+Der Wahlatlas (`wahlatlas.html`) ist das zweite Werkzeug in diesem Repo. Er gehört zu „Bei den Wählern trennt die Angst vor dem Abstieg stärker als der Abstieg selbst“, Teil 4 der Serie. Er zeigt für jede Bundestagswahl seit 1990, wie die 400 Kreise und kreisfreien Städte gewählt haben, dazu die Stufen des Gelsenkirchener Wegs, mit denen Teil 4 den wirtschaftlichen Abstieg eines Kreises misst, und Größen, die mit dem Wahlergebnis zusammenhängen könnten. Die Zahlen beschreiben Gebiete. Ob eine Größe ein Ergebnis bewirkt, kann der Atlas nicht entscheiden, denn ein dritter Umstand kann beides auslösen. Eine Vorhersage macht er nicht.
+
+Bilder des Wahlatlas mit Erklärungen stehen oben im englischen Teil, Abschnitt [A tour of the Wahlatlas](#a-tour-of-the-wahlatlas).
+
+#### Wahlatlas öffnen
+
+- **Im Browser:** https://sebastian-gasior.github.io/Krisen-Rechner/wahlatlas.html
+- **Ohne Netz:** Repo herunterladen wie oben und `wahlatlas.html` öffnen. Ein Server ist nicht nötig.
+- **Sprache und Darstellung:** Der Atlas übernimmt die Einstellungen des Rechners. Englisch ist Standard, Deutsch über „Deutsch“ oder die Adresse `wahlatlas.html#sprache=de`.
+- **Link auf einen Kreis:** Die Adresse hält Kreis, Wahl und Ansicht fest, etwa `wahlatlas.html#kreis=05513` für Gelsenkirchen.
+- **Selbsttest:** `wahlatlas.html#selbsttest` prüft Rechnung und Bedienung im Browser.
+
+#### Was der Wahlatlas zeigt
+
+- **Wahlen:** stärkste Partei, Anteil einer Partei, Veränderung zur vorigen Wahl, Wahlbeteiligung, Erststimme und Stimmensplitting je Kreis, mit ▶ alle Wahlen nacheinander. Rechts das Ergebnis des Kreises mit Zweit- und Erststimmen und der Verlauf seit 1990.
+- **Stufen des Gelsenkirchener Wegs:** erreichte wirtschaftliche Stufen je westdeutschem Kreis und Jahr 2010–2023, dazu „Was wäre, wenn“ mit Reglern für die fünf Größen. Einen Regler für Wahlergebnisse gibt es mit Absicht nicht.
+- **Mögliche Gründe:** 13 Größen je Kreis neben jedem Wahlergebnis, mit Rangkorrelation für den Westen, den Westen bei gleichem Kreistyp und den Osten, und der Kasten „Was die Serie geprüft hat“ aus Teil 4.
+
+#### Verwendete Daten
+
+| Daten | Quelle | Warum |
+|---|---|---|
+| Zweit- und Erststimmen und Wahlbeteiligung je Kreis, 1990–2025 | GERDA, German Election Database (Heddesheimer u. a. 2025, https://doi.org/10.1038/s41597-025-04811-5) | vollständig ab 1990, ungerundete Anteile, alle Wahlen auf den Kreisgrenzen von 2021 |
+| 13 Größen je Kreis, etwa Arbeitslosigkeit, Bevölkerungsentwicklung, Ausländeranteil, Mieten und Kassenkredite | INKAR 2025, BBSR | amtliche Kreisstatistik, dieselbe Quelle wie in Teil 4 |
+| siedlungsstruktureller Kreistyp | BBSR, Raumgliederungen 2023 | für Vergleiche bei gleichem Kreistyp |
+| Kreis- und Ländergrenzen | BKG, VG2500 | amtliche Grenzen mit denselben 400 Kreisen |
+
+Die Wahlergebnisse aus INKAR beginnen erst 1998 und sind auf zwei Stellen gerundet, der Atlas nutzt sie nur zur Kontrolle. Zitate, Lizenzen und Änderungen je Quelle stehen in [daten/wahlatlas/QUELLEN.md](daten/wahlatlas/QUELLEN.md).
+
+#### Methode des Wahlatlas
+
+- Anteile sind Stimmen durch gültige Stimmen. Bund, Westen und Osten sind Summen der Stimmen aller Kreise, kein Mittel der Kreisanteile. West sind die Länder Schleswig-Holstein bis Saarland (324 Kreise), Ost die fünf ostdeutschen Länder mit Berlin (76 Kreise).
+- Die stärkste Partei ergibt sich aus den Stimmen, nie aus gerundeten Anteilen. In Delmenhorst lag 2025 die SPD mit 9.942 Stimmen eine Stimme vor der AfD.
+- Die Erststimmen sind von den Gemeinden zu Kreisen summiert. Das Stimmensplitting zeigt der Atlas nur, wenn die Partei im ganzen Kreis einen Kandidaten hatte und die Zahl der Wählenden bei beiden Stimmen um höchstens ein Prozent abweicht.
+- Die Stufen folgen der festen Regel aus Teil 4, angewandt auf jedes Jahr von 2010 bis 2023.
+- Zusammenhänge sind Rangkorrelationen nach Spearman zwischen Gebieten, gleiche Werte bekommen mittlere Ränge. Ein Wert erscheint erst ab 20 Kreisen mit Angaben, einen p-Wert gibt es nur für die Paare, die die Serie vorab festgelegt hat.
+
+#### Grenzen des Wahlatlas
+
+- Die Zahlen beschreiben Gebiete. Wählen in Kreisen mit mehr Arbeitslosen mehr Menschen eine Partei, heißt das noch nicht, dass die Arbeitslosen sie wählen. Wie einzelne Menschen wählen, zeigen erst Umfragen. Davon handelt Teil 4.
+- Kreise sind andere Gebiete als Wahlkreise.
+- In Brandenburg, Mecklenburg-Vorpommern, Sachsen und Sachsen-Anhalt wurde die Briefwahl 1994 und 1998 landesweit ausgezählt, GERDA verteilt diese Stimmen geschätzt auf die Kreise. In Thüringen weicht 2013 die Wahlbeteiligung in mehreren Kreisen von der Kreisstatistik ab.
+- Mit dem Zensus 2022 bricht die Reihe der Bevölkerung, und in Hessen übernahm das Land 2018 Kassenkredite der Kommunen.
+- 2021 hatten die Grünen im Saarland keine Landesliste, mit der Zweitstimme ließen sie sich dort nicht wählen. Der Atlas zeigt dort „keine Landesliste“ statt 0,0 Prozent und lässt Veränderung und Splitting leer. Ihre Kandidaten traten in allen vier Wahlkreisen an.
+
+#### Dateien und Lizenzen des Wahlatlas
+
+| Datei | Inhalt | Lizenz |
+|---|---|---|
+| `wahlatlas.html` | Oberfläche, Rechnung, Texte, Flutkreise und die Werte der Serie | MIT, siehe [LICENSE](LICENSE) |
+| `daten/wahlatlas/wahlen/wahlen.js` | Zweitstimmen und Wahlbeteiligung je Kreis, 1990–2025, aus GERDA | CC BY 4.0, siehe [daten/wahlatlas/wahlen/LICENSE](daten/wahlatlas/wahlen/LICENSE) |
+| `daten/wahlatlas/wahlen/erststimmen.js` | Erststimmen je Kreis, 1990–2025, aus GERDA | CC BY 4.0, dieselbe Lizenzdatei |
+| `daten/wahlatlas/kreise/kreise.js` | 13 Größen je Kreis aus INKAR 2025 und der Kreistyp des BBSR | dl-de/by-2-0, siehe [daten/wahlatlas/kreise/LICENSE](daten/wahlatlas/kreise/LICENSE) |
+| `daten/wahlatlas/karte/karte.js` | Grenzen der 400 Kreise und 16 Länder nach BKG VG2500, vereinfacht | dl-de/by-2-0, siehe [daten/wahlatlas/karte/LICENSE](daten/wahlatlas/karte/LICENSE) |
+| `daten/wahlatlas/QUELLEN.md` | Quellen, Änderungen, Bedingungen und Zitate | – |
+| `bilder/wahlatlas-*.png` | Bildschirmfotos für dieses README, enthalten Daten aus GERDA, INKAR, vom BBSR und BKG | CC BY 4.0 mit den Quellen wie oben |
+
+Bau- und Prüfskripte liegen wie beim Rechner nicht im Repo.

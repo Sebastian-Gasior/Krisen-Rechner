@@ -2,9 +2,10 @@ MIT License
 
 Copyright (c) 2026 Sebastian Gasior
 
-This license applies to the source code of this repository (index.html). It does
-not apply to the data in the folder "daten/". Each data folder carries its own
-license file; see README.md and daten/modell/QUELLEN.md.
+This license applies to the source code of this repository (index.html and
+wahlatlas.html). It does not apply to the data in the folder "daten/". Each
+data folder carries its own license file; see README.md, daten/modell/QUELLEN.md
+and daten/wahlatlas/QUELLEN.md.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

@@ -1,0 +1,22 @@
+Wahlatlas, Kreis- und Ländergrenzen (karte.js)
+
+© BKG (2026) dl-de/by-2-0, Datenquellen:
+https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg_nuts.pdf
+Grundlage: Verwaltungsgebiete 1:2 500 000 (VG2500), Stand 31.12.2025,
+Bundesamt für Kartographie und Geodäsie. Lizenz: Datenlizenz Deutschland –
+Namensnennung – Version 2.0 (dl-de/by-2-0), https://www.govdata.de/dl-de/by-2-0
+
+Änderungen: Die Grenzen der 400 Kreise und 16 Länder sind auf 100 Meter
+gerastert und dadurch vereinfacht. Je Kreis ist ein Innenpunkt berechnet, für
+ein Zeichen auf der Karte. Der Wahlatlas färbt die Flächen ein.
+
+© BKG (2026) dl-de/by-2-0, data sources:
+https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg_nuts.pdf
+Based on the administrative areas 1:2,500,000 (VG2500), as of 31 December
+2025, Federal Agency for Cartography and Geodesy (BKG). Licence: Data licence
+Germany – attribution – version 2.0 (dl-de/by-2-0),
+https://www.govdata.de/dl-de/by-2-0
+
+Changes: the borders of the 400 districts and 16 states are snapped to a
+100-metre grid and thereby simplified. An inner point is computed for each
+district, used for a marker on the map. The Wahlatlas colours the areas.
