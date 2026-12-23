@@ -2,7 +2,7 @@
 
 [Deutsche Fassung unten](#deutsch)
 
-**Licences in brief:** The MIT licence covers only the code (`index.html`, `wahlatlas.html`). The model data in `daten/modell/` is licensed under CC BY-SA 4.0. The map borders in `daten/karte/` are licensed under CC BY-NC-SA 4.0 and may therefore only be used non-commercially. The repository contains no war data from the Correlates of War project (COW); readers can load it themselves (see below). The data of the Election Atlas in `daten/wahlatlas/` is licensed under CC BY 4.0 (election results from GERDA) and dl-de/by-2-0 (district figures from INKAR, borders from the BKG), see [Election Atlas](#election-atlas).
+**Licences in brief:** The MIT licence covers only the code (`index.html`, `wahlatlas.html`). The model data in `daten/modell/` is licensed under CC BY-SA 4.0. The map borders in `daten/karte/` are licensed under CC BY-NC-SA 4.0 and may therefore only be used non-commercially. The repository contains no war data from the Correlates of War project (COW); readers can load it themselves (see below). The data of the Election Atlas in `daten/wahlatlas/` is licensed under CC BY 4.0 (election results from GERDA) and dl-de/by-2-0 (district figures from INKAR, borders from the BKG), see [Election Atlas (Wahlatlas)](#election-atlas-wahlatlas).
 
 The calculator belongs to “Wenn Krisen sich bündeln” (When crises cluster), part 2 of a German series of four articles. For 70 countries and every year from 1902 to 2015 it shows how likely an upheaval was in the following five years and whether one came. An upheaval is a change of the political system, a strong expansion or erosion of democracy, or an outbreak of internal violence such as a coup. The calculator shows what occurred together in history. It cannot tell whether crises cause upheavals, because a third factor can drive both. Nor does it predict whether an upheaval leads to more democracy, less democracy or violence.
 
@@ -177,9 +177,9 @@ V-Dem v16 with the series it contains from Powell & Thyne, Haber & Menaldo, Brec
 
 Build and test scripts are not part of the repository because they read raw data that may not be passed on.
 
-## Election Atlas
+## Election Atlas (Wahlatlas)
 
-The Election Atlas (German: Wahlatlas, file `wahlatlas.html`) is the second tool in this repository. It belongs to “Bei den Wählern trennt die Angst vor dem Abstieg stärker als der Abstieg selbst” (Among voters, the fear of decline divides more than decline itself), part 4 of the series. It shows how Germany's 400 districts and independent cities voted in every federal election since 1990, the stages of the Gelsenkirchen path, which part 4 uses to measure a district's economic decline, and figures that may be related to the vote. The figures describe areas. Whether any of them causes a result the atlas cannot tell, because a third factor can drive both. It makes no forecast. Names of parties, states and districts are given in German.
+The Election Atlas (`wahlatlas.html`) is the second tool in this repository. It belongs to “Bei den Wählern trennt die Angst vor dem Abstieg stärker als der Abstieg selbst” (Among voters, the fear of decline divides more than decline itself), part 4 of the series. It shows how Germany's 400 districts and independent cities voted in every federal election since 1990, the stages of the Gelsenkirchen path, which part 4 uses to measure a district's economic decline, and figures that may be related to the vote. The figures describe areas. Whether any of them causes a result the atlas cannot tell, because a third factor can drive both. It makes no forecast. Names of parties, states and districts are given in German.
 
 ### Open the Election Atlas
 
