@@ -1,8 +1,8 @@
-# Krisen-Rechner
+# Crisis Calculator (Krisen-Rechner)
 
 [Deutsche Fassung unten](#deutsch)
 
-**Licences in brief:** The MIT licence covers only the code (`index.html`, `wahlatlas.html`). The model data in `daten/modell/` is licensed under CC BY-SA 4.0. The map borders in `daten/karte/` are licensed under CC BY-NC-SA 4.0 and may therefore only be used non-commercially. The repository contains no war data from the Correlates of War project (COW); readers can load it themselves (see below). The data of the Wahlatlas in `daten/wahlatlas/` is licensed under CC BY 4.0 (election results from GERDA) and dl-de/by-2-0 (district figures from INKAR, borders from the BKG), see [Wahlatlas](#wahlatlas).
+**Licences in brief:** The MIT licence covers only the code (`index.html`, `wahlatlas.html`). The model data in `daten/modell/` is licensed under CC BY-SA 4.0. The map borders in `daten/karte/` are licensed under CC BY-NC-SA 4.0 and may therefore only be used non-commercially. The repository contains no war data from the Correlates of War project (COW); readers can load it themselves (see below). The data of the Election Atlas in `daten/wahlatlas/` is licensed under CC BY 4.0 (election results from GERDA) and dl-de/by-2-0 (district figures from INKAR, borders from the BKG), see [Election Atlas](#election-atlas).
 
 The calculator belongs to “Wenn Krisen sich bündeln” (When crises cluster), part 2 of a German series of four articles. For 70 countries and every year from 1902 to 2015 it shows how likely an upheaval was in the following five years and whether one came. An upheaval is a change of the political system, a strong expansion or erosion of democracy, or an outbreak of internal violence such as a coup. The calculator shows what occurred together in history. It cannot tell whether crises cause upheavals, because a third factor can drive both. Nor does it predict whether an upheaval leads to more democracy, less democracy or violence.
 
@@ -173,15 +173,15 @@ V-Dem v16 with the series it contains from Powell & Thyne, Haber & Menaldo, Brec
 | `daten/karte/karte.js` | map borders after CShapes 2.0, simplified and projected | CC BY-NC-SA 4.0, see [daten/karte/LICENSE](daten/karte/LICENSE) |
 | `vorschau.png` | preview image for links (Europe 1930), contains map borders after CShapes 2.0 | CC BY-NC-SA 4.0, like the map |
 | `bilder/` | screenshots of the calculator for this README, contain map borders after CShapes 2.0 | CC BY-NC-SA 4.0, like the map |
-| `wahlatlas.html`, `daten/wahlatlas/`, `bilder/wahlatlas-*.png` | Wahlatlas, see the next section | MIT for the code, one licence file per data folder |
+| `wahlatlas.html`, `daten/wahlatlas/`, `bilder/wahlatlas-*.png` | Election Atlas, see the next section | MIT for the code, one licence file per data folder |
 
 Build and test scripts are not part of the repository because they read raw data that may not be passed on.
 
-## Wahlatlas
+## Election Atlas
 
-The Wahlatlas (`wahlatlas.html`, Wahlatlas is German for election atlas) is the second tool in this repository. It belongs to “Bei den Wählern trennt die Angst vor dem Abstieg stärker als der Abstieg selbst” (Among voters, the fear of decline divides more than decline itself), part 4 of the series. It shows how Germany's 400 districts and independent cities voted in every federal election since 1990, the stages of the Gelsenkirchen path, which part 4 uses to measure a district's economic decline, and figures that may be related to the vote. The figures describe areas. Whether any of them causes a result the atlas cannot tell, because a third factor can drive both. It makes no forecast. Names of parties, states and districts are given in German.
+The Election Atlas (German: Wahlatlas, file `wahlatlas.html`) is the second tool in this repository. It belongs to “Bei den Wählern trennt die Angst vor dem Abstieg stärker als der Abstieg selbst” (Among voters, the fear of decline divides more than decline itself), part 4 of the series. It shows how Germany's 400 districts and independent cities voted in every federal election since 1990, the stages of the Gelsenkirchen path, which part 4 uses to measure a district's economic decline, and figures that may be related to the vote. The figures describe areas. Whether any of them causes a result the atlas cannot tell, because a third factor can drive both. It makes no forecast. Names of parties, states and districts are given in German.
 
-### Open the Wahlatlas
+### Open the Election Atlas
 
 - **In the browser:** https://sebastian-gasior.github.io/Krisen-Rechner/wahlatlas.html
 - **Offline:** download the repository as above and open `wahlatlas.html`. No server is needed.
@@ -189,7 +189,7 @@ The Wahlatlas (`wahlatlas.html`, Wahlatlas is German for election atlas) is the 
 - **Link to a district:** the address keeps the district, the election and the view, for example `wahlatlas.html#kreis=05513` for Gelsenkirchen.
 - **Self-test:** `wahlatlas.html#selbsttest` checks the calculations and the interface in the browser.
 
-### A tour of the Wahlatlas
+### A tour of the Election Atlas
 
 The pictures show the English version with Gelsenkirchen as the selected district unless stated otherwise. Click a picture to open it at full size.
 
@@ -233,7 +233,7 @@ The table from part 4, translated, and the district-level pairs the series fixed
 
 ![Share of the SPD in 2021 by district in the dark display, Berlin selected](bilder/wahlatlas-dark.png)
 
-### Data used by the Wahlatlas
+### Data used by the Election Atlas
 
 | Data | Source | Why |
 |---|---|---|
@@ -244,7 +244,7 @@ The table from part 4, translated, and the district-level pairs the series fixed
 
 The election results in INKAR start only in 1998 and are rounded to two decimals, so the atlas uses them only for checking. Citations, licences and changes per source are listed in [daten/wahlatlas/QUELLEN.md](daten/wahlatlas/QUELLEN.md).
 
-### Method of the Wahlatlas
+### Method of the Election Atlas
 
 - Shares are votes divided by valid votes. The country, the West and the East are sums of the votes of all districts, not averages of district shares. West means the states from Schleswig-Holstein to Saarland (324 districts), East the five eastern states and Berlin (76 districts).
 - The strongest party follows from the votes, never from rounded shares. In Delmenhorst in 2025 the SPD came first with 9,942 votes, one vote ahead of the AfD.
@@ -252,7 +252,7 @@ The election results in INKAR start only in 1998 and are rounded to two decimals
 - The stages follow the fixed rule of part 4, applied to every year from 2010 to 2023.
 - Relationships are Spearman rank correlations between areas, with tied values given mean ranks. A value appears only with at least 20 districts with data.
 
-### Limits of the Wahlatlas
+### Limits of the Election Atlas
 
 - The figures describe areas. If more people vote for a party in districts with more unemployment, that does not mean the unemployed vote for it. Only surveys show how individuals vote, and part 4 covers them.
 - Districts are different areas from constituencies.
@@ -260,7 +260,7 @@ The election results in INKAR start only in 1998 and are rounded to two decimals
 - The 2022 census breaks the population series, and in Hessen the state took over municipal short-term debt in 2018.
 - In 2021 the Grüne had no state list in Saarland, so no list vote could be cast for them there. The atlas shows “no state list” instead of 0.0 percent and leaves change and split voting empty. Their candidates stood in all four constituencies.
 
-### Files and licences of the Wahlatlas
+### Files and licences of the Election Atlas
 
 | File | Content | Licence |
 |---|---|---|
@@ -379,7 +379,7 @@ Bau- und Prüfskripte liegen nicht im Repo, weil sie Rohdaten lesen, die nicht w
 
 Der Wahlatlas (`wahlatlas.html`) ist das zweite Werkzeug in diesem Repo. Er gehört zu „Bei den Wählern trennt die Angst vor dem Abstieg stärker als der Abstieg selbst“, Teil 4 der Serie. Er zeigt für jede Bundestagswahl seit 1990, wie die 400 Kreise und kreisfreien Städte gewählt haben, dazu die Stufen des Gelsenkirchener Wegs, mit denen Teil 4 den wirtschaftlichen Abstieg eines Kreises misst, und Größen, die mit dem Wahlergebnis zusammenhängen könnten. Die Zahlen beschreiben Gebiete. Ob eine Größe ein Ergebnis bewirkt, kann der Atlas nicht entscheiden, denn ein dritter Umstand kann beides auslösen. Eine Vorhersage macht er nicht.
 
-Bilder des Wahlatlas mit Erklärungen stehen oben im englischen Teil, Abschnitt [A tour of the Wahlatlas](#a-tour-of-the-wahlatlas).
+Bilder des Wahlatlas mit Erklärungen stehen oben im englischen Teil, Abschnitt [A tour of the Election Atlas](#a-tour-of-the-election-atlas).
 
 #### Wahlatlas öffnen
 
